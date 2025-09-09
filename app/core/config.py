@@ -39,6 +39,12 @@ class ApiPrefix(BaseModel):
     auth: str = "/auth"
     users: str = "/users"
 
+    @property
+    def token_url(self):
+        segments = (self.prefix, self.auth, "/login")
+        url = "".join(segments)
+        return url.removeprefix("/")
+
 
 class JWTConfig(BaseModel):
     private_key_path: Path = BASE_DIR / "core" / "certs" / "jwt-private.pem"
