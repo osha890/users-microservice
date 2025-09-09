@@ -1,5 +1,8 @@
 from pydantic import BaseModel
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent.parent
 
 
 class RunConfig(BaseModel):
@@ -35,6 +38,13 @@ class ApiPrefix(BaseModel):
     prefix: str = "/api"
 
 
+class JWTConfig(BaseModel):
+    private_key_path: Path = BASE_DIR / "core" / "certs" / "jwt-private.pem"
+    public_key_path: Path = BASE_DIR / "core" / "certs" / "jwt-public.pem"
+    lifetime_seconds: int = 3600
+    algorithm: str = "RS256"
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=(".env.template", ".env"),
@@ -44,6 +54,7 @@ class Settings(BaseSettings):
     run: RunConfig = RunConfig()
     api: ApiPrefix = ApiPrefix()
     db: DatabaseConfig
+    jwt: JWTConfig = JWTConfig()
 
 
 settings = Settings()
