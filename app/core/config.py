@@ -37,6 +37,7 @@ class DatabaseConfig(BaseModel):
 class ApiPrefix(BaseModel):
     prefix: str = "/api"
     auth: str = "/auth"
+    users: str = "/users"
 
 
 class JWTConfig(BaseModel):
