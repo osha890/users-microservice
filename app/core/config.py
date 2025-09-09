@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pathlib import Path
 
@@ -53,6 +53,11 @@ class JWTConfig(BaseModel):
     algorithm: str = "RS256"
 
 
+class AdminCreds(BaseModel):
+    email: EmailStr
+    password: str
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=(".env.template", ".env"),
@@ -63,6 +68,7 @@ class Settings(BaseSettings):
     api: ApiPrefix = ApiPrefix()
     db: DatabaseConfig
     jwt: JWTConfig = JWTConfig()
+    admin: AdminCreds
 
 
 settings = Settings()
