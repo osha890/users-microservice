@@ -5,7 +5,11 @@ from api.auth.router_provider import fastapi_users_router_provider
 from api.users.schemas import UserRead, UserCreate
 from core.config import settings
 
-router = APIRouter(prefix=settings.api.auth, tags=["Auth"])
+
+router = APIRouter(
+    prefix=settings.api.auth,
+    tags=["Auth"],
+)
 
 # /login
 # /logout
