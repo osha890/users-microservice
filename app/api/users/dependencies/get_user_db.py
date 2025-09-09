@@ -13,4 +13,4 @@ async def get_user_db(
         Depends(db_helper.session_getter),
     ],
 ):
-    return await User.get_db(session)
+    yield await User.get_db(session)
