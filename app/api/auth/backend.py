@@ -12,6 +12,10 @@ from api.auth.transport import bearer_transport
 
 class CustomAuthenticationBackend(AuthenticationBackend):
     async def login(self, strategy: CustomJWTStrategy, user: models.UP) -> Response:
+        return await self.get_token_pair_response(strategy, user)
+
+    @staticmethod
+    async def get_token_pair_response(strategy: CustomJWTStrategy, user: models.UP):
         access_token = await strategy.write_token(user)
         refresh_token = await strategy.write_refresh_token(user)
         response = TokenResponse(
