@@ -1,13 +1,15 @@
 from fastapi_users import schemas
 
+from core.models.enums.user_role import UserRole
+
 
 class UserRead(schemas.BaseUser[int]):
-    pass
+    role: UserRole
 
 
 class UserCreate(schemas.BaseUserCreate):
-    pass
+    role: UserRole = UserRole.BUYER
 
 
 class UserUpdate(schemas.BaseUserUpdate):
-    pass
+    role: UserRole | None = None
