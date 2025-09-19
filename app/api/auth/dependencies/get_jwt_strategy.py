@@ -10,4 +10,5 @@ def get_jwt_strategy() -> JWTStrategy:
         lifetime_seconds=settings.jwt.lifetime_seconds,
         algorithm=settings.jwt.algorithm,
         public_key=settings.jwt.public_key_path.read_text(),
+        refresh_lifetime_seconds=settings.jwt.refresh_lifetime_seconds,
     )

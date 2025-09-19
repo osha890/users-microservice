@@ -49,7 +49,8 @@ class ApiPrefix(BaseModel):
 class JWTConfig(BaseModel):
     private_key_path: Path = BASE_DIR / "core" / "certs" / "jwt-private.pem"
     public_key_path: Path = BASE_DIR / "core" / "certs" / "jwt-public.pem"
-    lifetime_seconds: int = 3600
+    lifetime_seconds: int = 60 * 15
+    refresh_lifetime_seconds: int = 60 * 60 * 24 * 7
     algorithm: str = "RS256"
 
 
