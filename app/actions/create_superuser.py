@@ -7,6 +7,7 @@ from api.users.dependencies import get_user_db, get_user_manager
 from api.users.schemas import UserCreate
 from core.config import settings
 from core.db_helper import db_helper
+from core.models.enums.user_role import UserRole
 
 get_user_db_context = contextlib.asynccontextmanager(get_user_db)
 get_user_manager_context = contextlib.asynccontextmanager(get_user_manager)
@@ -27,6 +28,7 @@ async def create_superuser(
                             is_active=True,
                             is_superuser=True,
                             is_verified=True,
+                            role=UserRole.BUYER,
                         )
                     )
                     logger.info("Superuser created: {}", email)
