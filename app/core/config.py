@@ -1,5 +1,8 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent.parent
 
 
 class RunConfig(BaseModel):
@@ -33,6 +36,26 @@ class DatabaseConfig(BaseModel):
 
 class ApiPrefix(BaseModel):
     prefix: str = "/api"
+    auth: str = "/auth"
+    users: str = "/users"
+
+    @property
+    def token_url(self):
+        segments = (self.prefix, self.auth, "/login")
+        url = "".join(segments)
+        return url.removeprefix("/")
+
+
+class JWTConfig(BaseModel):
+    private_key_path: Path = BASE_DIR / "core" / "certs" / "jwt-private.pem"
+    public_key_path: Path = BASE_DIR / "core" / "certs" / "jwt-public.pem"
+    lifetime_seconds: int = 3600
+    algorithm: str = "RS256"
+
+
+class AdminCreds(BaseModel):
+    email: EmailStr
+    password: str
 
 
 class Settings(BaseSettings):
@@ -44,6 +67,8 @@ class Settings(BaseSettings):
     run: RunConfig = RunConfig()
     api: ApiPrefix = ApiPrefix()
     db: DatabaseConfig
+    jwt: JWTConfig = JWTConfig()
+    admin: AdminCreds
 
 
 settings = Settings()
